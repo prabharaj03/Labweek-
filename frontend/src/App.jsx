@@ -1,11 +1,15 @@
 
 import './App.css'
+import ProductForm from './components/ProductForm'
+import AppRoutes from './routes/AppRoutes.jsx'
 
 function App() {
 
   return (
     <>
-      <h1>Hello world</h1>
+      {/* <ProductForm/> */}
+      <h1>Hello World</h1>
+      <AppRoutes/>
     </>
   )
 }
