@@ -1,6 +1,6 @@
 import pg from 'pg'
 import * as dotenv from 'dotenv';
-import { product_query } from './queries.js';
+import { insertRoles, product_query,roles_query,user_query} from '../queries.js';
 const {Pool} =pg;
 
 dotenv.config()
@@ -16,6 +16,9 @@ try {
     console.log('DB connected successfully')
     client.release()
     await pool.query(product_query);
+    await pool.query(roles_query);
+    await pool.query(insertRoles)
+    await pool.query(user_query)
 }catch(error){
     console.log('DB is not able to connect',error.stack)
 }

@@ -1,4 +1,4 @@
-import pool from "./db.js";
+import pool from "../../config/db.js";
 export async function getSingleProduct(req, res) {
     try {
         const { id } = req.params;
