@@ -57,3 +57,27 @@ export const requireAdmin =(req,res,next)=>{
         })
     }
 }
+
+export const requireCustomer =(req,res,next)=>{
+    try{
+        if(!req.user){
+            return res.status(401).json({
+                message:"Authentication required"
+            })
+        }
+
+        if(req.user.role !=="customer"){
+            return res.status(403).json({
+                message:"Access Denied. Customer privileges required",
+                userRole: req.user.role
+            })
+        }
+
+        next()
+    } catch(error){
+        return res.status(403).json({
+            message:"Authorization failed",
+            error:error.message
+        })
+    }
+}
